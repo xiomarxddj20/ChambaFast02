@@ -1,4 +1,3 @@
-"""Conexiones a la base SQL Server existente; no crea ni modifica el esquema."""
 import os
 from contextlib import contextmanager
 
@@ -11,7 +10,7 @@ def cadena_conexion() -> str:
     return os.environ.get(
         "SQLSERVER_CONNECTION_STRING",
         "DRIVER={ODBC Driver 18 for SQL Server};"
-        "SERVER=localhost;DATABASE=ChambaFastDB;"
+        "SERVER=localhost;DATABASE=ChambaFastDB_3FN;"
         "Trusted_Connection=yes;Encrypt=yes;TrustServerCertificate=yes;",
     )
 

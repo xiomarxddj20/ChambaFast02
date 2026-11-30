@@ -1,9 +1,9 @@
-"""Repositorio SQL Server de negocios."""
 from backend.repositories.sql import SqlRepository
 from backend.schemas.emprendimientos import EmprendimientoPublico
 
 class EmprendimientosRepository(SqlRepository):
     tabla = "emprendimientos"
+    catalogos = {'categoria': ('categoria_id', 'categorias_emprendimiento'), 'tipo': ('tipo_id', 'tipos_emprendimiento'), 'estado': ('estado_id', 'estados_publicacion')}
     modelo = EmprendimientoPublico
 
     def listar_publicados(self, categoria: str | None) -> list[EmprendimientoPublico]:

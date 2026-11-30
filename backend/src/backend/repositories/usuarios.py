@@ -1,9 +1,9 @@
-"""Cuentas almacenadas en SQL Server; interfaz compatible con AuthService."""
 from backend.repositories.sql import SqlRepository
 from backend.schemas.auth import UsuarioConHash
 
 class UsuarioRepository(SqlRepository):
     tabla = "usuarios"
+    catalogos = {'rol': ('rol_id', 'roles')}
     modelo = UsuarioConHash
     duplicado = "Este correo ya está registrado"
 

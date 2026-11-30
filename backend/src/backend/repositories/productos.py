@@ -1,9 +1,9 @@
-"""Repositorio SQL Server de productos y servicios."""
 from backend.repositories.sql import SqlRepository
 from backend.schemas.emprendimientos import ProductoServicioPublico
 
 class ProductosRepository(SqlRepository):
     tabla = "productos_servicios"
+    catalogos = {'tipo': ('tipo_id', 'tipos_articulo'), 'estado': ('estado_id', 'estados_publicacion')}
     modelo = ProductoServicioPublico
 
     def listar_publicados(self, emprendimiento_id: int) -> list[ProductoServicioPublico]:

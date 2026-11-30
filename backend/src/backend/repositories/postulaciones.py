@@ -1,9 +1,9 @@
-"""Repositorio SQL Server de postulaciones."""
 from backend.repositories.sql import SqlRepository
 from backend.schemas.postulaciones import PostulacionPublica
 
 class PostulacionesRepository(SqlRepository):
     tabla = "postulaciones"
+    catalogos = {'estado': ('estado_id', 'estados_postulacion')}
     modelo = PostulacionPublica
     duplicado = "Ya existe una postulación a esta oferta"
 
