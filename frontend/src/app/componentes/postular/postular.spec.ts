@@ -9,16 +9,29 @@ describe('Envío de postulación', () => {
     let rechazar!: (error: Error) => void;
     let datos: unknown[] = [];
     await TestBed.configureTestingModule({
-      imports: [Postular], providers: [provideRouter([]),
-        { provide: ActivatedRoute, useValue: { snapshot: {
-          paramMap: convertToParamMap({ id: '42' }),
-        } } },
-        { provide: ApiChambaFast, useValue: {
-          postular: (...argumentos: unknown[]) => {
-            datos = argumentos;
-            return new Promise((resolve, reject) => { resolver = resolve; rechazar = reject; });
+      imports: [Postular],
+      providers: [
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              paramMap: convertToParamMap({ id: '42' }),
+            },
           },
-        } },
+        },
+        {
+          provide: ApiChambaFast,
+          useValue: {
+            postular: (...argumentos: unknown[]) => {
+              datos = argumentos;
+              return new Promise((resolve, reject) => {
+                resolver = resolve;
+                rechazar = reject;
+              });
+            },
+          },
+        },
       ],
     }).compileComponents();
     const fixture = TestBed.createComponent(Postular);
@@ -29,7 +42,8 @@ describe('Envío de postulación', () => {
     campo.dispatchEvent(new Event('input', { bubbles: true }));
     await fixture.whenStable();
     fixture.nativeElement.querySelector('button').click();
-    await fixture.whenStable();
+    await vi.waitFor(() => expect(resolver).toBeTypeOf('function'));
+    fixture.detectChanges();
     return { fixture, navegar, resolver, rechazar, datos };
   }
 
@@ -50,8 +64,9 @@ describe('Envío de postulación', () => {
     prueba.rechazar(new Error('Ya postulaste a esta oferta'));
     await Promise.resolve();
     await prueba.fixture.whenStable();
-    expect(prueba.fixture.nativeElement.querySelector('[role="status"]')?.textContent)
-      .toContain('Ya postulaste a esta oferta');
+    expect(prueba.fixture.nativeElement.querySelector('[role="status"]')?.textContent).toContain(
+      'Ya postulaste a esta oferta',
+    );
     expect(prueba.fixture.nativeElement.querySelector('button').disabled).toBe(false);
     expect(prueba.navegar).not.toHaveBeenCalled();
   });

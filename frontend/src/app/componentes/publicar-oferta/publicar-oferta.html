@@ -9,22 +9,30 @@
     </p>
   </div>
 
-  <form class="formulario" (ngSubmit)="publicar()">
+  <form class="formulario" [formRoot]="formulario" novalidate>
     <div class="grupo">
       <label for="cargo">Nombre del puesto *</label>
-      <input id="cargo" type="text" name="cargo" [(ngModel)]="oferta.cargo" placeholder="Ej. Asistente administrativo"
-        required />
+      <input
+        id="cargo"
+        type="text"
+        [formField]="formulario.cargo"
+        placeholder="Ej. Asistente administrativo"
+      />
     </div>
 
     <div class="grupo">
       <label for="empresa">Nombre de la empresa *</label>
-      <input id="empresa" type="text" name="empresa" [(ngModel)]="oferta.empresa" placeholder="Ej. Empresa ABC"
-        required />
+      <input
+        id="empresa"
+        type="text"
+        [formField]="formulario.empresa"
+        placeholder="Ej. Empresa ABC"
+      />
     </div>
 
     <div class="grupo">
       <label for="categoria">Categoría laboral *</label>
-      <select id="categoria" name="categoria" [(ngModel)]="oferta.categoria" required>
+      <select id="categoria" [formField]="formulario.categoria">
         <option value="" disabled>Selecciona una categoría</option>
         <option value="Administración">Administración</option>
         <option value="Tecnología">Tecnología</option>
@@ -37,13 +45,17 @@
 
     <div class="grupo">
       <label for="ubicacion">Ubicación *</label>
-      <input id="ubicacion" type="text" name="ubicacion" [(ngModel)]="oferta.ubicacion"
-        placeholder="Ej. Huancayo, Junín" required />
+      <input
+        id="ubicacion"
+        type="text"
+        [formField]="formulario.ubicacion"
+        placeholder="Ej. Huancayo, Junín"
+      />
     </div>
 
     <div class="grupo">
       <label for="modalidad">Modalidad *</label>
-      <select id="modalidad" name="modalidad" [(ngModel)]="oferta.modalidad" required>
+      <select id="modalidad" [formField]="formulario.modalidad">
         <option value="" disabled>Selecciona una modalidad</option>
         <option value="Presencial">Presencial</option>
         <option value="Remoto">Remoto</option>
@@ -53,32 +65,44 @@
 
     <div class="grupo">
       <label for="salario">Salario</label>
-      <input id="salario" type="text" name="salario" [(ngModel)]="oferta.salario"
-        placeholder="Ej. S/ 1,500 mensuales" />
+      <input
+        id="salario"
+        type="text"
+        [formField]="formulario.salario"
+        placeholder="Ej. S/ 1,500 mensuales"
+      />
     </div>
 
     <div class="grupo completo">
       <label for="descripcion">Descripción del puesto *</label>
-      <textarea id="descripcion" name="descripcion" [(ngModel)]="oferta.descripcion" rows="5"
-        placeholder="Describe las funciones y responsabilidades..." required></textarea>
+      <textarea
+        id="descripcion"
+        [formField]="formulario.descripcion"
+        rows="5"
+        placeholder="Describe las funciones y responsabilidades..."
+      ></textarea>
     </div>
 
     <div class="grupo completo">
       <label for="requisitos">Requisitos *</label>
-      <textarea id="requisitos" name="requisitos" [(ngModel)]="oferta.requisitos" rows="4"
-        placeholder="Describe los requisitos para el puesto..." required></textarea>
+      <textarea
+        id="requisitos"
+        [formField]="formulario.requisitos"
+        rows="4"
+        placeholder="Describe los requisitos para el puesto..."
+      ></textarea>
     </div>
 
     <div class="acciones-formulario">
       <a routerLink="/empleos" class="btn-cancelar"> Cancelar </a>
 
-      <button type="submit" class="btn-publicar" [disabled]="procesando">
+      <button type="submit" class="btn-publicar" [disabled]="formulario().submitting()">
         {{ editandoId ? 'Guardar cambios' : 'Publicar oferta' }}
       </button>
     </div>
 
-    @if (mensaje) {
-    <p role="status" class="completo">{{ mensaje }}</p>
+    @if (mensaje()) {
+      <p role="status" class="completo">{{ mensaje() }}</p>
     }
   </form>
 </section>

@@ -1,3 +1,4 @@
+import { submit } from '@angular/forms/signals';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { Articulo, ArticuloDatos, Emprendimiento, Usuario } from '../../modelos/chambafast';
@@ -8,20 +9,40 @@ describe('DetalleEmprendimiento', () => {
   let fixture: ComponentFixture<DetalleEmprendimiento>;
   let component: DetalleEmprendimiento;
   const negocio: Emprendimiento = {
-    id: 12, usuario_id: 7, nombre: 'Café local', categoria: 'Alimentos',
-    descripcion: 'Venta de café de productores locales.', ubicacion: 'Huancayo',
-    tipo: 'Productos', contacto: 'cafe@example.test', estado: 'publicado', fecha_publicacion: '',
+    id: 12,
+    usuario_id: 7,
+    nombre: 'Café local',
+    categoria: 'Alimentos',
+    descripcion: 'Venta de café de productores locales.',
+    ubicacion: 'Huancayo',
+    tipo: 'Productos',
+    contacto: 'cafe@example.test',
+    estado: 'publicado',
+    fecha_publicacion: '',
   };
   const usuario: Usuario = {
-    id: 7, nombre: 'Ana', apellido: 'Pérez', correo: 'ana@example.test',
-    telefono: '999999999', rol: 'empresa', activo: true,
+    id: 7,
+    nombre: 'Ana',
+    apellido: 'Pérez',
+    correo: 'ana@example.test',
+    telefono: '999999999',
+    rol: 'empresa',
+    activo: true,
   };
   const producto: Articulo = {
-    id: 3, emprendimiento_id: 12, nombre: 'Café', tipo: 'producto',
-    descripcion: 'Café tostado en grano', precio: 'S/ 20', estado: 'publicado',
+    id: 3,
+    emprendimiento_id: 12,
+    nombre: 'Café',
+    tipo: 'producto',
+    descripcion: 'Café tostado en grano',
+    precio: 'S/ 20',
+    estado: 'publicado',
   };
   const datos: ArticuloDatos = {
-    nombre: 'Café molido', tipo: 'producto', descripcion: 'Café molido artesanal', precio: 'S/ 25',
+    nombre: 'Café molido',
+    tipo: 'producto',
+    descripcion: 'Café molido artesanal',
+    precio: 'S/ 25',
   };
 
   function crearApi() {
@@ -29,9 +50,18 @@ describe('DetalleEmprendimiento', () => {
       detalleEmprendimiento: vi.fn(async (_id: number) => ({ ...negocio })),
       productosDeEmprendimiento: vi.fn(async (_id: number) => [{ ...producto }]),
       usuarioActual: vi.fn(async (): Promise<Usuario | null> => ({ ...usuario })),
-      crearProducto: vi.fn(async (_id: number, articulo: ArticuloDatos): Promise<Articulo> => ({ ...producto, ...articulo })),
-      editarProducto: vi.fn(async (_id: number, articulo: ArticuloDatos): Promise<Articulo> => ({ ...producto, ...articulo })),
-      ocultarProducto: vi.fn(async (_id: number): Promise<Articulo> => ({ ...producto, estado: 'oculto' })),
+      crearProducto: vi.fn(async (_id: number, articulo: ArticuloDatos): Promise<Articulo> => ({
+        ...producto,
+        ...articulo,
+      })),
+      editarProducto: vi.fn(async (_id: number, articulo: ArticuloDatos): Promise<Articulo> => ({
+        ...producto,
+        ...articulo,
+      })),
+      ocultarProducto: vi.fn(async (_id: number): Promise<Articulo> => ({
+        ...producto,
+        estado: 'oculto',
+      })),
     };
   }
   let api: ReturnType<typeof crearApi>;
@@ -69,9 +99,9 @@ describe('DetalleEmprendimiento', () => {
 
   it('registra un producto válido y cierra el formulario', async () => {
     component.nuevoArticulo();
-    component.articulo = { ...datos };
+    component.articulo.set({ ...datos });
     api.productosDeEmprendimiento.mockResolvedValue([{ ...producto, ...datos }]);
-    await component.guardarArticulo();
+    await submit(component.formulario);
     expect(api.crearProducto).toHaveBeenCalledWith(12, datos);
     expect(component.productos[0].nombre).toBe(datos.nombre);
     expect(component.mostrandoFormulario).toBe(false);
@@ -79,9 +109,9 @@ describe('DetalleEmprendimiento', () => {
 
   it('edita el artículo seleccionado sin crear otro', async () => {
     component.editarArticulo(producto);
-    expect(component.articulo.nombre).toBe(producto.nombre);
-    component.articulo = { ...datos };
-    await component.guardarArticulo();
+    expect(component.articulo().nombre).toBe(producto.nombre);
+    component.articulo.set({ ...datos });
+    await submit(component.formulario);
     expect(api.editarProducto).toHaveBeenCalledWith(3, datos);
     expect(api.crearProducto).not.toHaveBeenCalled();
     expect(component.editandoArticuloId).toBeNull();
@@ -89,15 +119,16 @@ describe('DetalleEmprendimiento', () => {
 
   it('rechaza artículos con nombre o descripción insuficientes', async () => {
     component.nuevoArticulo();
-    await component.guardarArticulo();
+    await submit(component.formulario);
     expect(api.crearProducto).not.toHaveBeenCalled();
-    expect(component.mensaje).toBe('Completa el nombre y la descripción del artículo.');
+    expect(component.mensaje()).toBeTruthy();
+    expect(component.formulario().invalid()).toBe(true);
   });
 
   it('impide modificar productos a un usuario que no es propietario', async () => {
     component.usuario = { ...usuario, id: 8 };
-    component.articulo = { ...datos };
-    await component.guardarArticulo();
+    component.articulo.set({ ...datos });
+    await submit(component.formulario);
     await component.ocultar(3);
     expect(api.crearProducto).not.toHaveBeenCalled();
     expect(api.editarProducto).not.toHaveBeenCalled();
@@ -113,10 +144,10 @@ describe('DetalleEmprendimiento', () => {
 
   it('informa si falla el guardado de un artículo', async () => {
     component.nuevoArticulo();
-    component.articulo = { ...datos };
+    component.articulo.set({ ...datos });
     api.crearProducto.mockRejectedValue(new Error('Error al guardar'));
-    await component.guardarArticulo();
-    expect(component.mensaje).toBe('No se pudo guardar el producto o servicio.');
+    await submit(component.formulario);
+    expect(component.mensaje()).toBe('No se pudo guardar el producto o servicio.');
     expect(component.mostrandoFormulario).toBe(true);
   });
 });
