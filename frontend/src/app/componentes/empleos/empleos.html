@@ -11,14 +11,10 @@
       <h2>Categorías laborales</h2>
       <div class="categorias">
         @for (categoria of categorias; track categoria) {
-          <button
-            type="button"
-            class="categoria"
-            [class.activa]="categoriaSeleccionada === categoria"
-            (click)="seleccionarCategoria(categoria)"
-          >
-            <h3>{{ categoria }}</h3>
-          </button>
+        <button type="button" class="categoria" [class.activa]="categoriaSeleccionada === categoria"
+          (click)="seleccionarCategoria(categoria)">
+          <h3>{{ categoria }}</h3>
+        </button>
         }
       </div>
     </section>
@@ -28,20 +24,20 @@
         <a routerLink="/publicar-oferta" class="btn-publicar-empleo">+ Publicar oferta laboral</a>
       </div>
       @if (mensaje) {
-        <p role="status">{{ mensaje }}</p>
+      <p role="status">{{ mensaje }}</p>
       }
       <div class="lista-ofertas">
         @for (oferta of ofertasPublicadas; track oferta.id) {
-          <article class="oferta">
-            <h3>{{ oferta.cargo }}</h3>
-            <p>Empresa: {{ oferta.empresa }}</p>
-            <p>Ubicación: {{ oferta.ubicacion }}</p>
-            <p>Modalidad: {{ oferta.modalidad }}</p>
-            <p>Categoría: {{ oferta.categoria }}</p>
-            <a [routerLink]="['/empleos', oferta.id]" class="btn-ver-ofertas">Ver oferta</a>
-          </article>
+        <article class="oferta">
+          <h3>{{ oferta.cargo }}</h3>
+          <p>Empresa: {{ oferta.empresa }}</p>
+          <p>Ubicación: {{ oferta.ubicacion }}</p>
+          <p>Modalidad: {{ oferta.modalidad }}</p>
+          <p>Categoría: {{ oferta.categoria }}</p>
+          <a [routerLink]="['/empleos', oferta.id]" class="btn-ver-ofertas">Ver oferta</a>
+        </article>
         } @empty {
-          <p>No hay ofertas en esta categoría por el momento.</p>
+        <p>No hay ofertas en esta categoría por el momento.</p>
         }
       </div>
     </section>

@@ -16,51 +16,25 @@
       <form (ngSubmit)="registrarUsuario()" #formulario="ngForm">
         <div class="campo">
           <label for="nombre">Nombres</label>
-          <input
-            type="text"
-            id="nombre"
-            name="nombre"
-            [(ngModel)]="nombre"
-            placeholder="Ingresa tus nombres"
-            required
-          />
+          <input type="text" id="nombre" name="nombre" [(ngModel)]="nombre" placeholder="Ingresa tus nombres"
+            required />
         </div>
 
         <div class="campo">
           <label for="apellido">Apellidos</label>
-          <input
-            type="text"
-            id="apellido"
-            name="apellido"
-            [(ngModel)]="apellido"
-            placeholder="Ingresa tus apellidos"
-            required
-          />
+          <input type="text" id="apellido" name="apellido" [(ngModel)]="apellido" placeholder="Ingresa tus apellidos"
+            required />
         </div>
 
         <div class="campo">
           <label for="correo">Correo electrónico</label>
-          <input
-            type="email"
-            id="correo"
-            name="correo"
-            [(ngModel)]="correo"
-            placeholder="ejemplo@correo.com"
-            required
-            email
-          />
+          <input type="email" id="correo" name="correo" [(ngModel)]="correo" placeholder="ejemplo@correo.com" required
+            email />
         </div>
 
         <div class="campo">
           <label for="telefono">Número de celular</label>
-          <input
-            type="tel"
-            id="telefono"
-            name="telefono"
-            [(ngModel)]="telefono"
-            placeholder="Ej. 987654321"
-            required
-          />
+          <input type="tel" id="telefono" name="telefono" [(ngModel)]="telefono" placeholder="Ej. 987654321" required />
         </div>
 
         <div class="campo">
@@ -77,32 +51,20 @@
 
         <div class="campo">
           <label for="contrasena">Contraseña</label>
-          <input
-            type="password"
-            id="contrasena"
-            name="contrasena"
-            [(ngModel)]="contrasena"
-            placeholder="Mínimo 8 caracteres"
-            required
-          />
+          <input type="password" id="contrasena" name="contrasena" [(ngModel)]="contrasena"
+            placeholder="Mínimo 8 caracteres" required />
         </div>
 
         <div class="campo">
           <label for="confirmarContrasena">Confirmar contraseña</label>
-          <input
-            type="password"
-            id="confirmarContrasena"
-            name="confirmarContrasena"
-            [(ngModel)]="confirmarContrasena"
-            placeholder="Repite tu contraseña"
-            required
-          />
+          <input type="password" id="confirmarContrasena" name="confirmarContrasena" [(ngModel)]="confirmarContrasena"
+            placeholder="Repite tu contraseña" required />
         </div>
 
         <button type="submit" class="btn-auth" [disabled]="procesando">Crear cuenta</button>
 
         @if (mensaje) {
-          <p class="mensaje">{{ mensaje }}</p>
+        <p class="mensaje">{{ mensaje }}</p>
         }
       </form>
 

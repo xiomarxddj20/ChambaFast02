@@ -8,11 +8,11 @@
     </nav>
     <div class="acciones">
       @if (usuario) {
-        <a [routerLink]="panel" class="btn-login">Mi panel</a>
-        <button type="button" class="btn-registro" (click)="salir()">Salir</button>
+      <a [routerLink]="panel" class="btn-login">Mi panel</a>
+      <button type="button" class="btn-registro" (click)="salir()">Salir</button>
       } @else {
-        <a routerLink="/login" class="btn-login">Iniciar sesión</a>
-        <a routerLink="/registro" class="btn-registro">Registrarse</a>
+      <a routerLink="/login" class="btn-login">Iniciar sesión</a>
+      <a routerLink="/registro" class="btn-registro">Registrarse</a>
       }
     </div>
   </div>

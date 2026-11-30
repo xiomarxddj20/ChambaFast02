@@ -26,19 +26,13 @@
       <label for="contacto">Contacto para tus clientes *</label>
       <input id="contacto" name="contacto" [(ngModel)]="negocio.contacto" required />
       <label for="descripcion">Descripción del negocio *</label>
-      <textarea
-        id="descripcion"
-        name="descripcion"
-        [(ngModel)]="negocio.descripcion"
-        rows="5"
-        minlength="15"
-        required
-      ></textarea>
+      <textarea id="descripcion" name="descripcion" [(ngModel)]="negocio.descripcion" rows="5" minlength="15"
+        required></textarea>
       <button class="cf-boton" [disabled]="procesando" type="submit">
         {{ editandoId ? 'Guardar cambios' : 'Publicar negocio' }}
       </button>
       @if (mensaje) {
-        <p role="status">{{ mensaje }}</p>
+      <p role="status">{{ mensaje }}</p>
       }
     </form>
   </div>

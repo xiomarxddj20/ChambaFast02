@@ -14,14 +14,10 @@
       <p class="descripcion-seccion">Encuentra productos y servicios según tus intereses.</p>
       <div class="categorias">
         @for (categoria of categorias; track categoria) {
-          <button
-            type="button"
-            class="categoria"
-            [class.activa]="categoriaSeleccionada === categoria"
-            (click)="seleccionarCategoria(categoria)"
-          >
-            {{ categoria }}
-          </button>
+        <button type="button" class="categoria" [class.activa]="categoriaSeleccionada === categoria"
+          (click)="seleccionarCategoria(categoria)">
+          {{ categoria }}
+        </button>
         }
       </div>
     </section>
@@ -34,27 +30,25 @@
         <span class="contador">{{ emprendimientosFiltrados.length }} emprendimientos</span>
       </div>
       @if (mensaje) {
-        <p role="status">{{ mensaje }}</p>
+      <p role="status">{{ mensaje }}</p>
       }
       <div class="lista-emprendimientos">
         @for (emprendimiento of emprendimientosFiltrados; track emprendimiento.id) {
-          <article class="tarjeta-emprendimiento">
-            <div class="imagen-emprendimiento">🏬</div>
-            <div class="contenido-tarjeta">
-              <span class="etiqueta-categoria">{{ emprendimiento.categoria }}</span>
-              <h3>{{ emprendimiento.nombre }}</h3>
-              <p class="descripcion">{{ emprendimiento.descripcion }}</p>
-              <div class="informacion">
-                <p>📍 {{ emprendimiento.ubicacion }}</p>
-                <p>🏷️ {{ emprendimiento.tipo }}</p>
-              </div>
-              <a class="btn-conocer" [routerLink]="['/emprendimientos', emprendimiento.id]"
-                >Conocer emprendimiento</a
-              >
+        <article class="tarjeta-emprendimiento">
+          <div class="imagen-emprendimiento">🏬</div>
+          <div class="contenido-tarjeta">
+            <span class="etiqueta-categoria">{{ emprendimiento.categoria }}</span>
+            <h3>{{ emprendimiento.nombre }}</h3>
+            <p class="descripcion">{{ emprendimiento.descripcion }}</p>
+            <div class="informacion">
+              <p>📍 {{ emprendimiento.ubicacion }}</p>
+              <p>🏷️ {{ emprendimiento.tipo }}</p>
             </div>
-          </article>
+            <a class="btn-conocer" [routerLink]="['/emprendimientos', emprendimiento.id]">Conocer emprendimiento</a>
+          </div>
+        </article>
         } @empty {
-          <p>Aún no hay emprendimientos en esta categoría.</p>
+        <p>Aún no hay emprendimientos en esta categoría.</p>
         }
       </div>
     </section>
